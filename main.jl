@@ -1,4 +1,4 @@
-function draw_grid(A, generation)
+function draw_grid(A::Matrix{Int64}, generation::Int64)
      print("\x1b[H")  # Move the cursor to the top-left
      println("Generazione ", generation)
 
@@ -10,7 +10,7 @@ function draw_grid(A, generation)
      flush(stdout)
 end
 
-function sum_around(A, i, j)
+function sum_around(A::Matrix{Int64}, i::Int64, j::Int64)
      # Sum of the neighbors
      rows = max(first(axes(A, 1)), i - 1):min(last(axes(A, 1)), i + 1)
      cols = max(first(axes(A, 2)), j - 1):min(last(axes(A, 2)), j + 1)
