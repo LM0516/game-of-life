@@ -1,3 +1,4 @@
+# TODO: Create a NxN grid with the size of the screen
 function draw_grid(A::Matrix{Int64}, generation::Int64)
      print("\x1b[H")  # Move the cursor to the top-left
      println("Generazione ", generation)
@@ -10,6 +11,7 @@ function draw_grid(A::Matrix{Int64}, generation::Int64)
      flush(stdout)
 end
 
+# TODO: Use GPU acceleration for linear algembra operations
 function sum_around(A::Matrix{Int64}, i::Int64, j::Int64)
      # Sum of the neighbors
      rows = max(first(axes(A, 1)), i - 1):min(last(axes(A, 1)), i + 1)
@@ -23,6 +25,7 @@ function play()
      # A = [0 0 0;
      #      0 1 0;
      #      0 0 0]
+     # TODO: Genrate the matrix using GPU
      A = rand([0, 1], 13, 13)
 
      B = copy(A)
@@ -32,6 +35,7 @@ function play()
      print("\x1b[2J")
      draw_grid(A, generation)
      while true
+          # TODO: Use parallelization to execute multiple checks at the time
           for j in axes(A, 1)
                for k in axes(A, 2)
                     neighbors = sum_around(A, j, k)
