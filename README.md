@@ -11,7 +11,7 @@ This project simulates Conway's Game of Life directly in your terminal using ANS
 - **Files:**
   - `main.jl` — terminal rendering, game loop, and end-condition prompts.
   - `life.jl` — simulation logic (`sum_around` and `step!`).
-  - `bench.jl` — benchmark script for `step!` using `BenchmarkTools`.
+  - `bench.jl` — seeded benchmark suite for `step!` and `sum_around` using `BenchmarkTools`.
 - **Grid:** Starts with a random binary grid (`0` for dead, `1` for alive) automatically sized to your terminal via `displaysize(stdout)` (`max(1, rows - 2)` by `max(1, cols ÷ 2)`).
 - **Rendering:** Displays live cells as `J` and dead cells as `·`, alongside the current generation count, updating every second.
 - **Rules:** Evaluates the Moore neighborhood (bounded by the grid edges) for each cell:
@@ -30,11 +30,21 @@ julia main.jl
 
 ## Benchmarking
 
-`bench.jl` benchmarks `step!` on a `10×10` random grid. It requires [BenchmarkTools.jl](https://github.com/JuliaCI/BenchmarkTools.jl):
+`bench.jl` runs seeded (`Random.seed!(42)`) benchmarks across `10×10`, `100×100`, `1000×1000`, and `5000×5000` random grids, measuring:
+
+- `step!` for full-grid updates.
+- `sum_around` on corner `(1, 1)`, edge `(1, 2)`, and interior `(2, 2)` cells.
+
+It requires [BenchmarkTools.jl](https://github.com/JuliaCI/BenchmarkTools.jl):
 
 ```bash
 julia bench.jl
 ```
+
+## Planned Improvements
+
+- **Benchmarking & Reporting:** Switch to `@benchmark`, compute MCUPS (Million Cell Updates Per Second), export results to CSV (`CSV.jl`, `DataFrames.jl`), generate performance plots (`Plots.jl`), and automate README graph updates via CI.
+- **Performance:** Parallelize grid updates in `step!` and explore GPU acceleration for grid generation and computation.
 
 ## Wiki & References
 
