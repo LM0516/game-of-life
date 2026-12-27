@@ -6,9 +6,13 @@ A terminal-based implementation of **Conway's Game of Life** written in [Julia](
 
 ## Overview
 
-`main.jl` simulates Conway's Game of Life directly in your terminal using ANSI escape sequences to refresh the grid in place:
+This project simulates Conway's Game of Life directly in your terminal using ANSI escape sequences to refresh the grid in place:
 
-- **Grid:** Starts with a random `13×13` binary grid (`0` for dead, `1` for alive).
+- **Files:**
+  - `main.jl` — terminal rendering, game loop, and end-condition prompts.
+  - `life.jl` — simulation logic (`sum_around` and `step!`).
+  - `bench.jl` — benchmark script for `step!` using `BenchmarkTools`.
+- **Grid:** Starts with a random binary grid (`0` for dead, `1` for alive) automatically sized to your terminal via `displaysize(stdout)` (`max(1, rows - 2)` by `max(1, cols ÷ 2)`).
 - **Rendering:** Displays live cells as `J` and dead cells as `·`, alongside the current generation count, updating every second.
 - **Rules:** Evaluates the Moore neighborhood (bounded by the grid edges) for each cell:
   - A live cell with 2 or 3 live neighbors survives.
@@ -22,6 +26,14 @@ Make sure you have [Julia](https://julialang.org/downloads/) installed, then run
 
 ```bash
 julia main.jl
+```
+
+## Benchmarking
+
+`bench.jl` benchmarks `step!` on a `10×10` random grid. It requires [BenchmarkTools.jl](https://github.com/JuliaCI/BenchmarkTools.jl):
+
+```bash
+julia bench.jl
 ```
 
 ## Wiki & References
